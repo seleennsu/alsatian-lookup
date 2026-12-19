@@ -1,0 +1,21 @@
+﻿alsatian,alsatian_lemma,german,french,source,region,pos,count,confidence
+'rlöibt,'rlöiwe,,autoriser,RESTAURE,,VERB,1,
+Aach,aach,,également,RESTAURE,,ADV,1,
+Aaordnung,Aaordnung,,disposition,RESTAURE,,NOUN,1,
+Aaschrìfte,Aaschrìft,,panneau,RESTAURE,,NOUN,1,
+Aboi,Aboi,,culture,RESTAURE,,NOUN,1,
+'rüs,,heraus,dehors,DIVITAL,Northern Low Alemannic / Lower Alsace,ADV,1,
+ABC-Buech,,ABC-Buch,abécédaire,DIVITAL,Low Alemannic with a hint of Franconian / Strasbourg,NOUN,2,
+Aach,,auch,aussi,DIVITAL,Low Alemannic with a hint of Franconian / Strasbourg,ADV,1,
+Ablass,,Ablass,indulgence,DIVITAL,Southern Low Alemannic / Upper Alsace,NOUN,1,
+Achs,,Achse,essieu,DIVITAL,Low Alemannic with a hint of Franconian / Strasbourg,NOUN,1,
+Abentöirer,Abentöirer,Abenteurer,aventurier,BabelNet,,NOUN,1,1.00
+Abitür,Abitür,Abitur,baccalauréat,BabelNet,,NOUN,1,1.00
+Advokat,Advokat,Advokat,avocat,BabelNet,,NOUN,1,0.71
+Affär,Affär,Affäre,affaire,BabelNet,,NOUN,1,0.61
+Agentür,Agentür,Agentur,agence,BabelNet,,NOUN,1,1.00
+Üssewendi,Üssewendi,auswendig,à l’extérieur,COPADIAL,,,1,
+Ààmeis,Ààmeis,Ameise,fourmi,COPADIAL,,,1,
+Àdjunt,Àdjunt,,adjoint au maire,COPADIAL,,,1,
+Àdventszitt,Àdventszitt,Adventszeit,temps de l’Avent,COPADIAL,,,1,
+Àllerheilige,Àllerheilige,Allerheiligen,Toussaint,COPADIAL,,,1,
