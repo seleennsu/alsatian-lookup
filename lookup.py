@@ -4,7 +4,7 @@ import argparse
 # search the word we want to print
 
 
-def search(word, source, path):
+def search(word, source, path, language="alsatian"):
     results = []
     #read the file
     with open(path, encoding="utf-8-sig") as f:
@@ -12,14 +12,22 @@ def search(word, source, path):
         #skip the header row
         next(reader)
         for row in reader:
-            #keep the same word only
-            if row[0].lower() == word.lower():
-                #keep the valid source only
+            if language == "german":
+                cell = row[2]
+            elif language == "french":
+                cell = row[3]
+            else:
+                cell = row[0]
+            
+            if word.lower() in cell.lower():
                 if source == "all" or row[4].lower() == source:
-                    #remember this row
-                    results.append(row) 
-    #give the rows back
+                    results.append(row)
+
+
+
     return results
+
+
 
 def count_by_source(path):
     names =[]
@@ -51,10 +59,11 @@ if __name__ == "__main__":
     #the source is optional
     parser.add_argument("--source", default="all", choices=["copadial", "restaure", "divital", "babelnet", "all"], help="which source to search in (default: all)")
     #read what the user typed
+    parser.add_argument("--language", default="alsatian", choices=["alsatian", "german", "french"])
     args = parser.parse_args()
 
 #search the word
-    results = search(args.word, args.source, "data/sample.csv")
+    results = search(args.word, args.source, "data/sample.csv", args.language)
     #no results if empty
     if len(results) == 0:
         print(f"No results found for the word {args.word}")

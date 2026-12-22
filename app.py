@@ -5,12 +5,14 @@ sample = "data/sample.csv"
 
 st.title("Alsatian dictionary")
 
-word = st.sidebar.text_input("Write an Alsatian word")
+word = st.sidebar.text_input("Write a word")
 
+language = st.sidebar.radio("Search in", ["alsatian", "german", "french"], horizontal=True)
 source =st.sidebar.radio("Source",["all", "copadial", "restaure", "divital", "babelnet"], horizontal=True)
 
+
 if word != "":
-    results = search(word, source, sample)
+    results = search(word, source, sample, language)
 
     st.metric("Results", len(results))
 
