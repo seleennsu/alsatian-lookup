@@ -13,7 +13,7 @@ def search(word, source, path):
         next(reader)
         for row in reader:
             #keep the same word only
-            if row[0] == word:
+            if row[0].lower() == word.lower():
                 #keep the valid source only
                 if source == "all" or row[4].lower() == source:
                     #remember this row
