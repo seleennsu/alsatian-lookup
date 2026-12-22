@@ -1,17 +1,41 @@
 import streamlit as st
-from lookup import search
+from lookup import search, count_by_source
+
+sample = "data/sample.csv"
 
 st.title("Alsatian dictionary")
 
-word = st.text_input("Write an Alsatian word")
+word = st.sidebar.text_input("Write an Alsatian word")
 
-source =st.radio("Source",["all", "copadial", "restaure", "divital", "babelnet"])
+source =st.sidebar.radio("Source",["all", "copadial", "restaure", "divital", "babelnet"], horizontal=True)
 
 if word != "":
-    results = search(word, source, "data/sample.csv")
+    results = search(word, source, sample)
+
+    st.metric("Results", len(results))
 
     if len(results) == 0:
         st.write(f"No results found for the word {word}")
+    else:
+        alsatian_column = []
+        german_column = []
+        french_column = []
+        source_column = []
+        for row in results:
+            alsatian_column.append(row[0])
+            if row[2] == "":
+                german_column.append("None")
+            else:
+                german_column.append(row[2])
+            if row[3] == "":
+                french_column.append("None")
+            else:
+                french_column.append((row[3]))
 
-    for row in results:
-        st.write(f"The word {row[0]} means {row[2]} in german, {row[3]} in french in the source named {row[4]}")
+            source_column.append(row[4])
+        st.table({"Alsatian": alsatian_column, "German": german_column, "French": french_column, "Source": source_column})
+
+st.subheader("Words per source in the sample")
+
+names, counts = count_by_source(sample)
+st.bar_chart({"Source": names, "Words": counts}, x="Source", y="Words")

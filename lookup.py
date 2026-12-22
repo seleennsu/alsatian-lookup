@@ -21,6 +21,26 @@ def search(word, source, path):
     #give the rows back
     return results
 
+def count_by_source(path):
+    names =[]
+    counts = []
+    with open(path, encoding="utf-8") as f:
+        reader = csv.reader(f)
+
+        next(reader)
+        for row in reader:
+            source = row[4]
+            found = False
+
+            for i in range(len(names)):
+                if names[i] == source:
+                    counts[i] = counts[i] + 1
+                    found = True 
+            if found == False:
+                names.append(source)
+                counts.append(1)
+    return names, counts
+
 
 
 if __name__ == "__main__":
