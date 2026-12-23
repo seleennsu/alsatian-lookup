@@ -1,7 +1,8 @@
 [project]
 name = "alsatian-lookup"
 version = "0.1.0"
-description = "Add your description here"
+description = "Search a word in a small Alsatian dictionary that was built from four sources"
+license = "MIT"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
