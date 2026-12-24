@@ -42,4 +42,4 @@ The words in data/sample.csv belong to their sources. They are not covered by th
 
 ## License
 
-The code is under the MIT license (see LICENSE)
+The code is under the MIT license
